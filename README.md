@@ -2,6 +2,8 @@
 
 Tohid Atashbar. Version 1.0, December 2026. Preliminary draft; not yet peer reviewed.
 
+Archived on Zenodo: https://doi.org/10.5281/zenodo.24792950 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.24792951 .
+
 ## What this is
 
 In the model of Krusell and Smith, households with uninsured employment risk save in capital, and next-period aggregate capital depends in principle on the whole wealth distribution; their numerical finding is that the mean alone forecasts it very well. Krusell and Smith (2006) introduced a two-period version of their model as a laboratory for this question. This note is a certified companion to that laboratory, with aggregate and unemployment risk in the last period and with a third period: the two- and three-period economies with a continuum of agents, log utility and a zero borrowing limit, where an equilibrium is a solution of one equation, or of three, and everything can be computed with rigorous error bounds.
@@ -84,4 +86,4 @@ The note, the saved outputs and the other data and text are licensed under Creat
 
 ## How to cite
 
-Tohid Atashbar, "Wealth dispersion and aggregate saving in two- and three-period Krusell-Smith economies: certified examples", version 1.0, December 2026.
+Tohid Atashbar, "Wealth dispersion and aggregate saving in two- and three-period Krusell-Smith economies: certified examples", version 1.0, December 2026. https://doi.org/10.5281/zenodo.24792950
