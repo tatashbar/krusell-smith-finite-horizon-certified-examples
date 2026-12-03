@@ -1,0 +1,89 @@
+Three-period economy, own certifier; benefit rate nu = 1/100
+Distribution A
+  a-priori box: [26.778991, 42.971928]  [13.228142, 45.973369]  [13.206962, 45.731009]
+  step  1: widths 4.80e-01 1.11e+00 1.05e+00  S(B) inside B: True
+  step  2: widths 2.24e-02 5.20e-02 4.84e-02  S(B) inside B: True
+  step  3: widths 1.03e-03 2.40e-03 2.21e-03  S(B) inside B: True
+  step  4: widths 4.76e-05 1.11e-04 1.02e-04  S(B) inside B: True
+  step  5: widths 2.20e-06 5.10e-06 4.67e-06  S(B) inside B: True
+  step  6: widths 1.01e-07 2.35e-07 2.15e-07  S(B) inside B: True
+  step  7: widths 4.67e-09 1.09e-08 9.93e-09  S(B) inside B: True
+  step  8: widths 2.15e-10 5.01e-10 4.58e-10  S(B) inside B: True
+  step  9: widths 9.93e-12 2.31e-11 2.11e-11  S(B) inside B: True
+  step 10: widths 4.58e-13 1.06e-12 9.73e-13  S(B) inside B: True
+  step 11: widths 2.11e-14 4.91e-14 4.49e-14  S(B) inside B: True
+  step 12: widths 9.74e-16 2.26e-15 2.07e-15  S(B) inside B: True
+  step 13: widths 4.49e-17 1.04e-16 9.54e-17  S(B) inside B: True
+  step 14: widths 2.07e-18 4.82e-18 4.40e-18  S(B) inside B: True
+  step 15: widths 9.57e-20 2.22e-19 2.03e-19  S(B) inside B: True
+  FINAL box (every equilibrium lies in it; S(B) inside B, so one exists): (26 s)
+    K1    in [27.240051789380598, 27.240051789380598]
+       exact ends: 27240051789380596525527109281/10^27, 27240051789380596527598928675/10^27
+    K2(g) in [14.103982211157080, 14.103982211157080]
+       exact ends: 14103982211157079302196531944/10^27, 14103982211157079307011750590/10^27
+    K2(b) in [14.042306487082964, 14.042306487082964]
+       exact ends: 14042306487082963989770422626/10^27, 14042306487082963994171203124/10^27
+    k1 of the agents with e0=1, k= 40.0000: [27.309633772795, 27.309633772795]
+    k1 of the agents with e0=0, k= 40.0000: [25.570084187437, 25.570084187437]
+Distribution B
+  a-priori box: [26.920808, 42.971928]  [13.402180, 45.973369]  [13.408685, 45.731009]
+  step  1: widths 3.94e-01 9.80e-01 9.14e-01  S(B) inside B: True
+  step  2: widths 1.66e-02 4.10e-02 3.68e-02  S(B) inside B: True
+  step  3: widths 6.84e-04 1.70e-03 1.50e-03  S(B) inside B: True
+  step  4: widths 2.83e-05 7.01e-05 6.13e-05  S(B) inside B: True
+  step  5: widths 1.17e-06 2.90e-06 2.52e-06  S(B) inside B: True
+  step  6: widths 4.82e-08 1.20e-07 1.04e-07  S(B) inside B: True
+  step  7: widths 1.99e-09 4.95e-09 4.30e-09  S(B) inside B: True
+  step  8: widths 8.23e-11 2.04e-10 1.77e-10  S(B) inside B: True
+  step  9: widths 3.40e-12 8.44e-12 7.33e-12  S(B) inside B: True
+  step 10: widths 1.40e-13 3.49e-13 3.03e-13  S(B) inside B: True
+  step 11: widths 5.80e-15 1.44e-14 1.25e-14  S(B) inside B: True
+  step 12: widths 2.40e-16 5.95e-16 5.17e-16  S(B) inside B: True
+  step 13: widths 9.91e-18 2.46e-17 2.13e-17  S(B) inside B: True
+  step 14: widths 4.23e-19 1.02e-18 8.89e-19  S(B) inside B: True
+  FINAL box (every equilibrium lies in it; S(B) inside B, so one exists): (38 s)
+    K1    in [27.300743581683975, 27.300743581683975]
+       exact ends: 27300743581683973995273065483/10^27, 27300743581683974005187096427/10^27
+    K2(g) in [14.161655532324028, 14.161655532324028]
+       exact ends: 14161655532324027717010688512/10^27, 14161655532324027741607124309/10^27
+    K2(b) in [14.118081715442635, 14.118081715442635]
+       exact ends: 14118081715442634649065374385/10^27, 14118081715442634670410402932/10^27
+    k1 of the agents with e0=1, k=  0.0000: [0.658941500190, 0.658941500190]
+    k1 of the agents with e0=1, k= 57.1429: [38.799544891429, 38.799544891429]
+    k1 of the agents with e0=0, k=  0.0000: [0.000000000000, 0.000000000000]
+    k1 of the agents with e0=0, k= 57.1429: [37.059795092452, 37.059795092452]
+Distribution C
+  a-priori box: [26.782995, 42.971928]  [13.234511, 45.973369]  [13.216756, 45.731009]
+  step  1: widths 4.77e-01 1.10e+00 1.05e+00  S(B) inside B: True
+  step  2: widths 2.22e-02 5.16e-02 4.79e-02  S(B) inside B: True
+  step  3: widths 1.02e-03 2.37e-03 2.18e-03  S(B) inside B: True
+  step  4: widths 4.69e-05 1.09e-04 9.98e-05  S(B) inside B: True
+  step  5: widths 2.16e-06 5.02e-06 4.58e-06  S(B) inside B: True
+  step  6: widths 9.91e-08 2.31e-07 2.10e-07  S(B) inside B: True
+  step  7: widths 4.56e-09 1.06e-08 9.66e-09  S(B) inside B: True
+  step  8: widths 2.09e-10 4.87e-10 4.44e-10  S(B) inside B: True
+  step  9: widths 9.62e-12 2.24e-11 2.04e-11  S(B) inside B: True
+  step 10: widths 4.42e-13 1.03e-12 9.37e-13  S(B) inside B: True
+  step 11: widths 2.03e-14 4.73e-14 4.31e-14  S(B) inside B: True
+  step 12: widths 9.34e-16 2.17e-15 1.98e-15  S(B) inside B: True
+  step 13: widths 4.29e-17 9.99e-17 9.10e-17  S(B) inside B: True
+  step 14: widths 1.98e-18 4.60e-18 4.19e-18  S(B) inside B: True
+  FINAL box (every equilibrium lies in it; S(B) inside B, so one exists): (50 s)
+    K1    in [27.241772244997868, 27.241772244997868]
+       exact ends: 27241772244997869089324169335/10^27, 27241772244997869132273317692/10^27
+    K2(g) in [14.106229459238673, 14.106229459238673]
+       exact ends: 14106229459238672490644002535/10^27, 14106229459238672590551579385/10^27
+    K2(b) in [14.045740303122166, 14.045740303122166]
+       exact ends: 14045740303122165706431648389/10^27, 14045740303122165797418420691/10^27
+    k1 of the agents with e0=1, k= 20.0000: [13.906261515657, 13.906261515657]
+    k1 of the agents with e0=1, k= 60.0000: [40.716410626831, 40.716410626831]
+    k1 of the agents with e0=0, k= 20.0000: [12.167838711651, 12.167838711651]
+    k1 of the agents with e0=0, k= 60.0000: [38.976642118528, 38.976642118528]
+Certified gaps (every equilibrium against every equilibrium):
+  K1: B - A >= 60691792303377467674136808/10^27 = 6.069179e-02   (relative to A: 0.2228%)
+  K2(g): B - A >= 57673321166948409998937922/10^27 = 5.767332e-02   (relative to A: 0.4089%)
+  K2(b): B - A >= 75775228359670654894171261/10^27 = 7.577523e-02   (relative to A: 0.5396%)
+  K1: C - A >= 1720455617272561725240660/10^27 = 1.720456e-03   (relative to A: 0.0063%)
+  K2(g): C - A >= 2247248081593183632251945/10^27 = 2.247248e-03   (relative to A: 0.0159%)
+  K2(b): C - A >= 3433816039201712260445265/10^27 = 3.433816e-03   (relative to A: 0.0245%)
+ALL CHECKS PASSED

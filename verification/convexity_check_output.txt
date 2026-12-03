@@ -1,0 +1,6 @@
+k1 = 0 certified up to m0 = 3/2 ; k1 > 0 certified from m0 = 7/4
+grid points with a certified negative second difference: 0
+smallest upper bound of a second difference: 0.000e+00 (>= 0 means none can be certified negative)
+slopes over grid steps lie in [0.000000, 0.663297]
+second differences where k1 > 0: lower bounds between 1.423e-08 and 1.095e-02
+CHECK PASSED: no violation of convexity or of the slope bounds on the grid

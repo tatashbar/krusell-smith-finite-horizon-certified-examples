@@ -1,0 +1,45 @@
+{
+  "title": "Wealth dispersion and aggregate saving in two- and three-period Krusell-Smith economies: certified examples",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Atashbar, Tohid",
+      "orcid": "0009-0006-9907-2777"
+    }
+  ],
+  "description": "<p>In the model of Krusell and Smith, households with uninsured employment risk save in capital, and next-period aggregate capital is in principle a function of the whole wealth distribution; their numerical finding is that the mean alone forecasts it very well. We study the two-period and the three-period versions of the model with a continuum of agents, log utility and no borrowing, where the equilibrium is a finite system of equations, and we ask how much the distribution matters there, with error bounds. (1) In the two-period economy the equilibrium is unique, and three initial distributions with the same aggregate capital, the same aggregate shock, the same employment shares and the same mean capital within each employment type have different next-period capital: the certified differences are at least 0.0322886 and at least 0.00098885, about 0.158% and 0.0048% of next-period capital. (2) In the three-period economy, for the same three distributions, every equilibrium is enclosed in a box of width about 1e-11, and the gaps in capital at both later dates are certified without assuming uniqueness. (3) For any finite horizon and fixed future prices, the saving rule is convex in cash on hand (a known result, of which we print a short proof); hence a mean-preserving spread of initial cash weakly raises every component of aggregate saving. This is a partial-equilibrium statement; in general equilibrium we prove the comparison for two periods only. (4) At three values of the unemployment benefit rate the certified gaps are positive and are smaller at the higher rate. The examples are small, the parameters are chosen by us, the horizons are two and three periods, and the qualitative point is not new: Krusell and Smith (2006) introduced a two-period version of their model, state that its equilibrium is unique, show numerically that aggregate capital depends, slightly, on wealth dispersion beyond the mean, and prove, without a borrowing limit, that its saving rule is convex. What is added here is aggregate and unemployment risk in the last period, a third period, certified numbers and printed proofs. All certified statements were reproduced by separately written programs in exact arithmetic. The results have not yet been peer reviewed.</p><p><strong>Status.</strong> The two-period and three-period examples and the table for three benefit rates are computer-assisted: they rest on interval arithmetic with exact rational end points (library mpmath), and each was reproduced by a separately written program in exact rational or integer arithmetic that does not use that library. The uniqueness proposition, the convexity theorem and its corollaries have proofs printed in the note; the convexity theorem is a known result (Carroll and Kimball 1996; with borrowing limits, Huggett 2004 and Carroll, Holm and Kimball 2021), of which a short proof is printed because the return here depends on the aggregate state; they were checked step by step in separate AI-assisted readings and are not machine-checked. Not established: anything about the infinite-horizon model; uniqueness in three periods; a general-equilibrium comparison for three or more periods; monotonicity in the benefit rate; generality in the parameters. No novelty is claimed for the ideas, and no systematic literature search was made for finite-horizon versions of the model. The interval routines of mpmath were not checked; the reproduction programs have not themselves been read a second time; several cited works were read only in part or in abstract, as the note says. All programs and readings relied on the same AI system and may share blind spots. Nobody other than the author has read the note; it has not yet been peer reviewed.</p><p><strong>How this work was carried out.</strong> This work was carried out by the author with extensive use of the AI system Claude (Anthropic) and his own tool, Economic Modeling Studio (\"The Studio\"), https://github.com/tatashbar/Economic-Modeling-Studio, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue, set the standards of verification, and required independent re-derivations, exact computations and adversarial readings before a claim was kept. Under that direction the AI system was used to derive and check proofs, to write the programs, to run the computations and to draft the text. The statements obtained by computation were reproduced by separately written programs, and the proofs were checked step by step in separate AI-assisted readings; these checks relied on the same AI system and may therefore share blind spots. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.</p><p>The views expressed are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.</p><p>Licence: paper and data CC BY 4.0; code MIT.</p>",
+  "keywords": [
+    "heterogeneous agents",
+    "incomplete markets",
+    "aggregate risk",
+    "Krusell-Smith model",
+    "approximate aggregation",
+    "wealth distribution",
+    "precautionary saving",
+    "finite horizon",
+    "computer-assisted proof",
+    "interval arithmetic"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1017/CBO9781139052269.010",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.jet.2021.105276",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:1404.4665",
+      "relation": "cites",
+      "scheme": "arxiv"
+    }
+  ],
+  "access_right": "open",
+  "language": "eng",
+  "license": "cc-by-4.0",
+  "version": "1.0"
+}

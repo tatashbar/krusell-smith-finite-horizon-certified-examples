@@ -1,0 +1,27 @@
+A: everyone holds K
+   [float, exploration] X = [27.23850892694997, 14.102001967467665, 14.039179832647994]  (fixed-point residual 4.3e-13)
+   [float, exploration] Jacobian of S - X: [[-1.01085, -0.01353, -0.00186], [-0.00551, -1.03047, -0.00095], [-0.00549, -0.00685, -1.02334]]
+   CERTIFIED every equilibrium has K1    in [27.238508926947, 27.238508926953]
+   CERTIFIED every equilibrium has K2(g) in [14.102001967462, 14.102001967473]
+   CERTIFIED every equilibrium has K2(b) in [14.039179832643, 14.039179832653]
+   CERTIFIED S(B) inside B: an equilibrium exists in the box   (262s)
+B: 30% hold 0, 70% hold K/0.7
+   [float, exploration] X = [27.276828252758236, 14.139141379434204, 14.088666038833054]  (fixed-point residual 2.2e-13)
+   [float, exploration] Jacobian of S - X: [[-1.0103, -0.01194, -0.00161], [-0.00536, -1.02826, -0.0008], [-0.00534, -0.00584, -1.02115]]
+   CERTIFIED every equilibrium has K1    in [27.276828252757, 27.276828252760]
+   CERTIFIED every equilibrium has K2(g) in [14.139141379431, 14.139141379437]
+   CERTIFIED every equilibrium has K2(b) in [14.088666038830, 14.088666038836]
+   CERTIFIED S(B) inside B: an equilibrium exists in the box   (330s)
+C: half 0.5K, half 1.5K
+   [float, exploration] X = [27.23974159041014, 14.103605910739162, 14.041605005748167]  (fixed-point residual 4.2e-13)
+   [float, exploration] Jacobian of S - X: [[-1.01083, -0.01349, -0.00186], [-0.0055, -1.03038, -0.00094], [-0.00549, -0.00683, -1.02322]]
+   CERTIFIED every equilibrium has K1    in [27.239741590407, 27.239741590413]
+   CERTIFIED every equilibrium has K2(g) in [14.103605910734, 14.103605910744]
+   CERTIFIED every equilibrium has K2(b) in [14.041605005743, 14.041605005753]
+   CERTIFIED S(B) inside B: an equilibrium exists in the box   (503s)
+CERTIFIED: K1(B: 30% hold 0, 70% hold K/0.7) - K1(A) >= 795861259963731763686653124106869/20769187434139310514121985316880384 = 3.831933e-02 (every equilibrium vs every equilibrium)
+CERTIFIED: K2(g)(B: 30% hold 0, 70% hold K/0.7) - K2(g)(A) >= 1542710816310428454163056321796047/41538374868278621028243970633760768 = 3.713941e-02 (every equilibrium vs every equilibrium)
+CERTIFIED: K2(b)(B: 30% hold 0, 70% hold K/0.7) - K2(b)(A) >= 4111153166013801208851384385768295/83076749736557242056487941267521536 = 4.948621e-02 (every equilibrium vs every equilibrium)
+CERTIFIED: K1(C: half 0.5K, half 1.5K) - K1(A) >= 25601418321873028628532634424717/20769187434139310514121985316880384 = 1.232663e-03 (every equilibrium vs every equilibrium)
+CERTIFIED: K2(g)(C: half 0.5K, half 1.5K) - K2(g)(A) >= 133250392882096123927853153355553/83076749736557242056487941267521536 = 1.603943e-03 (every equilibrium vs every equilibrium)
+CERTIFIED: K2(b)(C: half 0.5K, half 1.5K) - K2(b)(A) >= 201475497893210613419877854207871/83076749736557242056487941267521536 = 2.425173e-03 (every equilibrium vs every equilibrium)

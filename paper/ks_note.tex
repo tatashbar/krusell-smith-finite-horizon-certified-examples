@@ -1,0 +1,627 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+% Fonts: Latin Modern with T1 encoding if the package is installed; otherwise the default Computer Modern
+% fonts. Build with: pdflatex --disable-installer (twice).
+\IfFileExists{lmodern.sty}{\usepackage[T1]{fontenc}\usepackage{lmodern}}{%
+  \DeclareTextCommandDefault{\textasteriskcentered}{\ensuremath{*}}%
+  \DeclareTextCommandDefault{\textbullet}{\ensuremath{\bullet}}}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\emergencystretch=3em
+\newcommand{\Rt}{\widetilde R}
+\newcommand{\E}{\mathbb{E}}
+
+
+\title{Wealth dispersion and aggregate saving in two- and three-period\\
+Krusell--Smith economies: certified examples}
+\author{Tohid Atashbar\thanks{International Monetary Fund. ORCID 0009-0006-9907-2777. The views
+expressed in this paper are those of the author and do not necessarily represent the views of the
+IMF, its Executive Board, or IMF management.}}
+\date{Version v1.0, 3 December 2026}
+\hypersetup{pdfauthor={Tohid Atashbar},
+  pdftitle={Wealth dispersion and aggregate saving in two- and three-period Krusell-Smith economies: certified examples}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the model of Krusell and Smith, households with uninsured employment risk save in capital, and
+next-period aggregate capital is in principle a function of the whole wealth distribution; their
+numerical finding is that the mean alone forecasts it very well. We study the two-period and the
+three-period versions of the model with a continuum of agents, log utility and no borrowing, where
+the equilibrium is a finite system of equations, and we ask how much the distribution matters
+there, with error bounds. (1) In the two-period economy the equilibrium is unique, and three
+initial distributions with the same aggregate capital, the same aggregate shock, the same
+employment shares and the same mean capital within each employment type have different
+next-period capital: the certified differences are at least $0.0322886$ and at least
+$0.00098885$, about $0.158\%$ and $0.0048\%$ of next-period capital. (2) In the three-period
+economy, for the same three distributions, every equilibrium is enclosed in a box of width about
+$10^{-11}$, and the gaps in capital at both later dates are certified without assuming uniqueness.
+(3) For any finite horizon and fixed future prices, the saving rule is convex in cash on hand (a known result, of which we print a short proof);
+hence a mean-preserving spread of initial cash weakly raises every component of aggregate saving. This is
+a partial-equilibrium statement; in general equilibrium we prove the comparison for two periods
+only. (4) At three values of the unemployment benefit rate the certified gaps are positive and
+are smaller at the higher rate. The examples are small, the parameters are chosen by us, the horizons are two and three periods, and the qualitative point is not new: Krusell and Smith (2006) introduced a two-period version of their model, state that its equilibrium is unique, show numerically that aggregate capital depends, slightly, on wealth dispersion beyond the mean, and prove, without a borrowing limit, that its saving rule is convex. What is added here is aggregate and unemployment risk in the last period, a third period, certified numbers and printed proofs. All certified statements were reproduced by separately written
+programs in exact arithmetic. The results have not yet been peer reviewed.
+\end{abstract}
+
+\section{Introduction}
+
+Krusell and Smith \cite{KS} study a growth model with a continuum of households who face
+uninsured employment risk and aggregate productivity shocks and who face a borrowing limit. The state of
+the economy is the aggregate shock together with the cross-sectional distribution of capital and
+employment. Their numerical finding, known as approximate aggregation, is that households who
+forecast next-period aggregate capital from the aggregate shock and the mean of the distribution
+alone make very small errors. Krusell and Smith themselves say, when they discuss their two-period model, that approximate aggregation is a quantitative result and not a theorem \cite{KS06}. We know of no published theorem that bounds these errors in their model; a preprint of Chipeniuk, Katz and Walker \cite{CKW}, which we read only in part, announces an aggregation result under conditions on the unemployment shock. The existence of a recursive equilibrium whose state is the shock and the distribution is, according to Cao \cite{Cao}, an open question.
+
+This note does not address the infinite-horizon model. It looks at a version of the same economy cut to two and to three periods, where an equilibrium is a solution of one equation, or of three, and everything can be computed with rigorous error bounds. The two-period device is due to Krusell and Smith \cite{KS06}, who use a two-period version of their economy as a laboratory for approximate aggregation. This note is a certified companion to that laboratory, with aggregate risk in the last period and with a third period. The questions are modest: is the
+equilibrium determined; does next-period capital depend on the distribution beyond its mean; in
+which direction; and by how much at parameter values of the usual order.
+
+\paragraph{What is shown.}
+\begin{itemize}
+\item \emph{Two periods} (Section~\ref{sec:two}). The equilibrium exists and is unique (Proposition~\ref{prop:unique}); for their two-period model Krusell and Smith \cite{KS06} state uniqueness, and we print a proof for our specification. For three distributions $A$, $B$, $C$ with the same aggregate capital and the same mean capital within each employment type, next-period capital differs, with certified lower bounds on the differences (Theorem~\ref{thm:two}). That dispersion matters beyond the mean in a two-period economy is a numerical finding of \cite{KS06}; here the differences are enclosed rigorously, in an economy with aggregate and unemployment risk in the last period. So in this economy no function
+of the aggregate shock and aggregate capital alone, nor of the shock and the mean capital of each
+employment type, gives equilibrium next-period capital.
+\item \emph{Convexity} (Section~\ref{sec:convex}). For any finite horizon, with log utility, a
+zero borrowing limit, positive labour income and fixed future prices, consumption is concave and
+saving is convex in cash on hand (Theorem~\ref{thm:convex}). This is a known result: for two periods without a borrowing limit it is proved in the appendix of \cite{KS06}, for any finite horizon without a borrowing limit in \cite{CK}, and with borrowing limits and a riskless return in \cite{Huggett} and \cite{CHK}. By Jensen's inequality a mean-preserving spread of initial cash weakly raises aggregate saving at every date and after every history of aggregate shocks, for every path of future prices (Corollary~\ref{cor:pe}; compare Theorem~1 of \cite{Huggett}). In two periods this gives the general-equilibrium comparison (Corollary~\ref{cor:two}), a direction that \cite{KS06} report numerically. For three or more
+periods the general-equilibrium step is not proved, and we say why.
+\item \emph{Three periods} (Section~\ref{sec:three}). For $A$, $B$ and $C$, every equilibrium
+lies in a certified box about $10^{-11}$ wide, and an equilibrium exists in each box
+(Theorem~\ref{thm:three}). The boxes are disjoint in every coordinate, so every equilibrium under
+$B$, and under $C$, has more capital at both later dates than every equilibrium under $A$.
+Uniqueness is neither proved nor needed.
+\item \emph{Benefit rate} (Section~\ref{sec:nu}). The three-period certificate was repeated at
+unemployment benefit rates $0.01$ and $0.65$ in addition to $0.15$. All gaps are positive, and
+each is smaller at the higher rate.
+\end{itemize}
+
+\paragraph{What is not new.} That saving is convex in wealth under income risk is the classical concavity of the consumption function (Carroll and Kimball \cite{CK}; with borrowing limits, Huggett \cite{Huggett} and Carroll, Holm and Kimball \cite{CHK}), and that aggregate consumption and saving then depend on more than mean wealth is well understood (it is said in the introduction of \cite{CK}); Krusell and Smith's point is that the dependence is small. Cao \cite{Cao} shows numerically, in an infinite-horizon economy with two
+agents, that next-period capital depends on the wealth share as well as on current capital
+(Section~\ref{sec:lit}). In their two-period model, Krusell and Smith \cite{KS06} state that the equilibrium is unique, tabulate aggregate capital for different degrees of initial wealth dispersion, find more capital with more dispersion when borrowing is ruled out, and prove that the saving rule is convex in wealth when there is no borrowing limit. Our theorem on convexity is a known result: with a riskless return it is a special case of results in \cite{Huggett} and \cite{CHK}, and without the borrowing limit of the theorem of \cite{CK}. We print a short proof because our return depends on the aggregate state. The partial-equilibrium comparison of Corollary~\ref{cor:pe} is close to Theorem~1 of \cite{Huggett} (Section~\ref{sec:lit}). What this note adds to the two-period analysis of \cite{KS06} is: aggregate and unemployment risk in the last period; a printed proof of uniqueness for this specification; certified lower bounds on the gaps, for distributions with equal means within employment types; and a third period, with enclosures of all equilibria. The convexity theorem and the partial-equilibrium comparison are not among the additions; the two-period general-equilibrium comparison (Corollary~\ref{cor:two}) follows from them and from uniqueness in three lines.
+
+\paragraph{Status.} Theorems~\ref{thm:two} and~\ref{thm:three} and the table of
+Section~\ref{sec:nu} are computer-assisted: they rest on interval arithmetic with exact rational
+end points, and each was reproduced by a separately written program that uses exact integer or
+rational arithmetic only. Proposition~\ref{prop:unique}, Theorem~\ref{thm:convex} and its
+corollaries have the proofs printed here. Each result was read a second time, separately;
+Section~\ref{sec:limits} lists what those readings did not cover. Nothing here has been peer
+reviewed.
+
+\section{The economies}\label{sec:model}
+
+\paragraph{Two periods.} Dates are $t=0,1$. The aggregate state is $z\in\{g,b\}$; $z_0=g$ is
+known and $P(z_1=g)=7/8$. There is a continuum of agents of mass one. An agent starts with capital
+$k\ge 0$ and an employment status $e_0$ (employed or unemployed). At $t=1$ employment is drawn
+independently across agents given $z_1$, with unemployment rate $u_{z_1}$, and independently of
+$e_0$. With a continuum of agents the employment shares at $t=1$ are then exactly $1-u_{z_1}$ and
+$u_{z_1}$; this exact law of large numbers is taken for granted, as in the literature.
+
+A firm with Cobb--Douglas technology rents capital and labour. With aggregate capital $K$ and
+labour $L_z=\pi(1-u_z)$, the gross return on capital and the wage are
+\[
+\Rt_z(K)=1-\delta+\alpha A_z\,(K/L_z)^{\alpha-1},\qquad W_z(K)=(1-\alpha)A_z\,(K/L_z)^{\alpha}.
+\]
+Labour income is $W\pi(1-\tau_z)$ for an employed agent and $W\nu$ for an unemployed one, where
+$\nu$ is the benefit rate and the wage tax $\tau_z=\nu u_z/(\pi(1-u_z))$ finances the benefit, so that aggregate labour income is $W_zL_z$. Both incomes are positive when $\nu>0$ and $\tau_z<1$ for both $z$; with the parameters below this means $0<\nu<10$, and it is assumed throughout. This is the specification with unemployment benefits of den Haan, Judd and Juillard \cite{dHJJ}, which we did not open; we take it as it is written in \cite{Proehl} (Section~5 of the 2018 version, Section~2 of the 2025 version).
+
+An agent with capital $k$ and status $e_0$ has cash on hand $m=\Rt_{z_0}(K)\,k+y_0(e_0)$, where
+$y_0$ is labour income at $t=0$, and chooses saving $k'\in[0,m)$ to maximise
+\[
+\log(m-k')+\beta\,\E\log\bigl(\Rt_{z_1}(K')\,k'+y_1\bigr),
+\]
+the expectation being over $z_1$ and the agent's employment at $t=1$. At $t=1$ everything is
+consumed, including undepreciated capital. Agents take $K'$ as given. An \emph{equilibrium} is a
+number $K'>0$ equal to aggregate saving when all agents optimise given $K'$.
+
+\paragraph{Three periods.} Dates are $t=0,1,2$, with $z_0=g$, $P(z_1=g)=7/8$ and
+$P(z_2=z_1)=7/8$. Employment at $t=1$ and at $t=2$ is drawn independently across agents given the
+aggregate state. The firm, labour income and preferences are as above, with utility
+$\log c_0+\beta\,\E\log c_1+\beta^2\,\E\log c_2$, saving at $t=0$ and $t=1$ subject to the zero
+borrowing limit, and everything consumed at $t=2$. The unknowns are
+$X=(K_1,K_2(g),K_2(b))$, where $K_2(z)$ is aggregate capital at $t=2$ after $z_1=z$. Given $X$,
+all prices are fixed and each agent's problem has a unique solution (Section~\ref{sec:three});
+aggregating gives a map $S(X)=(S_1,S_2(g),S_2(b))$, and an \emph{equilibrium} is a fixed point
+$X=S(X)$ with positive capital at both dates.
+
+\paragraph{Parameters.} $\beta=99/100$, $\alpha=36/100$, $\delta=25/1000$, $A_g=101/100$,
+$A_b=99/100$, $u_g=4/100$, $u_b=10/100$, $\pi=10/9$, and $\nu=15/100$ unless stated otherwise.
+They are of the order used for quarterly versions of the model, but they are our choice and not
+any paper's calibration. Besides the horizon, the economy differs from Krusell and Smith's in at least three ways: the unemployment benefit and the tax that finances it, which \cite{Proehl} describes as an addition of \cite{dHJJ}; employment after $t=0$ has no persistence; and the aggregate state follows the simple transition above.
+
+\paragraph{The three distributions.} $K=40$ and $z_0=g$, so $96\%$ of agents are employed and
+$4\%$ unemployed. Within each employment type:
+\begin{itemize}
+\item[$A$:] everyone holds $40$;
+\item[$B$:] $30\%$ hold $0$ and $70\%$ hold $400/7$;
+\item[$C$:] half hold $20$ and half hold $60$.
+\end{itemize}
+All three have aggregate capital $40$ and mean capital $40$ within each employment type (checked
+in exact arithmetic by the programs). Prices at $t=0$ depend only on $K$ and $z_0$, so the three
+economies differ in nothing but the spread of capital within each type.
+
+\section{Two periods}\label{sec:two}
+
+Fix $K'>0$. Write $s$ for a state at $t=1$ (aggregate shock and own employment), $p_s$ for its
+probability, and $a_s=y_{1,s}/\Rt_{1,s}>0$, labour income divided by the gross return. The
+derivative of the objective with respect to $k'$ is $-G(k';K')$ with
+\[
+G(k;K')=\frac{1}{m-k}-\beta\sum_s\frac{p_s}{k+a_s}.
+\]
+
+For their two-period model, Krusell and Smith \cite{KS06} state that the equilibrium is unique and call the proof easy; the version we read does not print it. The proposition below, with its proof, is for the specification of Section~\ref{sec:model}, which has an aggregate shock in the last period.
+
+\begin{proposition}[existence and uniqueness, two periods]\label{prop:unique}
+Let $\nu>0$ and $\tau_z<1$ for both $z$, and let the initial distribution have finitely many atoms, each with cash $m_i>0$.
+Then the two-period economy has exactly one equilibrium $K'>0$.
+\end{proposition}
+
+\begin{proof}
+(1) For each $z_1$, $\Rt_{z_1}(K')$ is strictly decreasing and $W_{z_1}(K')$ strictly increasing
+in $K'$, and labour income is a positive multiple of the wage (here $\nu>0$ and $\tau_z<1$ are used). So each
+$a_s$ is positive and strictly increasing in $K'$.
+
+(2) $G(\cdot\,;K')$ is continuous and strictly increasing on $[0,m)$ and tends to $+\infty$ at
+$m$. The objective is strictly concave, so the optimal saving is $k'=0$ if $G(0;K')\ge 0$ and is
+otherwise the unique root of $G$ in $(0,m)$.
+
+(3) By (1), $G(k;\cdot)$ is strictly increasing in $K'$. Hence $k'(K')$ is non-increasing in
+$K'$; it is continuous, being the root of a continuous strictly increasing function, cut at zero.
+
+(4) So $F(K')=\sum_i w_i\,k'_i(K')-K'$, where $w_i$ are the weights of the atoms, is continuous
+and strictly decreasing on $(0,\infty)$.
+
+(5) As $K'\to 0^+$, every $a_s\to 0$, and $G$ tends to $1/(m-k)-\beta/k$, whose root is
+$\beta m/(1+\beta)>0$; so $F(0^+)>0$. Since $k'_i<m_i$, $F(K')<0$ for $K'$ at least mean cash.
+By the intermediate value theorem $F$ has exactly one root.
+\end{proof}
+
+\begin{theorem}[computer-assisted; two periods]\label{thm:two}
+In the two-period economy with the parameters of Section~\ref{sec:model}, the unique equilibrium
+values $K'(A)$, $K'(B)$, $K'(C)$ satisfy
+\begin{align*}
+K'(A)&\in[20.414651061691,\ 20.414651061702], &
+K'(B)-K'(A)&\ \ge\ \tfrac{17750854365}{549755813888}\ \ge\ 0.0322886,\\
+K'(B)&\in[20.446939677694,\ 20.446939677705], &
+K'(C)-K'(A)&\ \ge\ \tfrac{135906675}{137438953472}\ \ge\ 0.00098885,\\
+K'(C)&\in[20.415639912907,\ 20.415639912918].
+\end{align*}
+The two gaps are at least $0.158\%$ and $0.0048\%$ of $K'(A)$. At the equilibrium, the unemployed
+agents with zero capital in $B$ save nothing (the borrowing limit binds for them); every other
+agent in $A$, $B$ and $C$ saves a positive amount.
+\end{theorem}
+
+The intervals are the certificate's brackets with their printed twelve decimals moved one unit
+outward. The gap in $C$ involves no binding constraint.
+
+\paragraph{How it is certified.} All signs are decided in interval arithmetic at $60$ digits with
+exact rational end points (the library mpmath); no floating-point number decides anything.
+\begin{enumerate}
+\item \emph{Each agent's saving.} For a rational $K'$, if $G(0)>0$ is certified then $k'=0$
+exactly; otherwise bisection with certified signs of $G$ gives rationals
+$\underline k\le k'\le\overline k$.
+\item \emph{A bracket for the equilibrium.} For each distribution the program finds rationals
+$K_{lo}<K_{hi}$ with $F(K_{lo})>0$ and $F(K_{hi})<0$ certified, using the lower bounds on the
+$k'_i$ for a lower bound on $F$ and the upper bounds for an upper bound. By
+Proposition~\ref{prop:unique} the unique equilibrium lies in $(K_{lo},K_{hi})$.
+\item \emph{The gaps.} The brackets of $B$ and of $C$ lie strictly above that of $A$; the
+certified gap is the distance between the bracket ends, an exact rational.
+\item \emph{Constraint status.} Each $k'_i$ is non-increasing in $K'$, so $k'_i=0$ certified at
+$K_{lo}$ holds at the equilibrium, and $k'_i>0$ certified at $K_{hi}$ holds at the equilibrium.
+\end{enumerate}
+
+\paragraph{Reproduction.} A separately written program, which shares no code with the certificate
+and uses exact rational arithmetic only (the powers $x^{9/25}$, the only irrational numbers in the
+model, are enclosed between rationals by an exact integer $25$th root), re-certifies the three
+brackets at their exact end points and gives the two gap bounds as the same rationals. Its own
+enclosures are narrower: $K'(B)-K'(A)\in(0.032288615999992,\ 0.032288615999994)$ and
+$K'(C)-K'(A)\in(0.000988851215194,\ 0.000988851215196)$. It finds the same constraint status.
+
+\paragraph{Two remarks on the example.} The gap in $B$ owes something to the borrowing limit,
+since some agents are at it. The gap in $C$ does not: nobody is constrained, and the gap is there
+because, with income risk at $t=1$, saving is strictly convex in cash (Section~\ref{sec:convex}; for two periods without a borrowing limit, the appendix of \cite{KS06}).
+Without that risk (all $a_s$ equal) the first-order condition gives
+$k'=(\beta m-a)/(1+\beta)$, linear in cash, and $C$ and $A$ would have the same $K'$. The sizes
+should not be compared with forecast errors in the infinite-horizon model: with two periods agents
+save about half of their cash, so $K'$ is about $K/2$.
+
+\section{Convexity of saving for any finite horizon}\label{sec:convex}
+
+\paragraph{Setting.} Dates $t=0,\dots,T$; everything is consumed at $T$. Utility is logarithmic,
+the borrowing limit is zero, and labour income is positive in every state (in the economies above this needs $\nu>0$ and $\tau_z<1$). The path of future aggregate capital is fixed, contingent on aggregate
+shocks, so that every future price is fixed: this section is about partial equilibrium.
+Employment after $t=0$ is drawn independently given the aggregate state; persistence is treated in
+Remark~\ref{rem:persist}. Let $c_t(m)$ and $k_t(m)=m-c_t(m)$ be optimal consumption and saving at
+date $t$ as functions of cash on hand $m>0$, in a given aggregate state.
+
+\begin{lemma}[harmonic mean]\label{lem:harm}
+For weights $p_s>0$ with $\sum_sp_s=1$, the function $H(x)=1/\sum_s(p_s/x_s)$ is concave and
+non-decreasing on the positive orthant, and strictly increasing in each argument.
+\end{lemma}
+
+\begin{proof}
+$H(x)=\min\{\sum_sp_sw_s^2x_s:\ w\ge0,\ \sum_sp_sw_s=1\}$. Indeed, by the Cauchy--Schwarz
+inequality $1=(\sum_sp_sw_s)^2\le(\sum_sp_sw_s^2x_s)(\sum_sp_s/x_s)$, with equality when $w_s$ is
+proportional to $1/x_s$. A minimum of linear functions with non-negative coefficients is concave
+and non-decreasing. Strict monotonicity is read from the formula for $H$.
+\end{proof}
+
+\begin{theorem}[convex saving]\label{thm:convex}
+In the setting above, at every date $t<T$ and in every aggregate state, consumption $c_t(m)$ is
+concave, positive and strictly increasing in cash, and saving $k_t(m)$ is convex and
+non-decreasing, with slope in $[0,1)$.
+\end{theorem}
+
+\begin{proof}
+By backward induction. At $T$, $c_T(m)=m$. Suppose that $c_{t+1}$ is concave, positive and
+increasing in every state $s$ of date $t+1$ (aggregate shock and own employment), and let $V_{t+1}$
+be the value function. With log utility the envelope condition gives $V'_{t+1}=1/c_{t+1}$, also
+where the constraint binds. Since $c_{t+1}$ is increasing, $V'_{t+1}$ is decreasing, so $V_{t+1}$
+is concave and the problem at $t$ is strictly concave; the Euler condition below is therefore
+sufficient. It reads
+\[
+\frac1{m-k}\ \ge\ \beta\sum_sp_s\,\frac{R_s}{c_{t+1,s}(R_sk+y_s)},\qquad\text{with equality if }k>0,
+\]
+where $R_s$ is the gross return and $y_s>0$ the labour income in state $s$. Put
+$g_s(k)=c_{t+1,s}(R_sk+y_s)/R_s$. Each $g_s$ is concave, positive and increasing in $k$, being a
+composition with an increasing affine map. So $h(k)=H(g(k))$ is concave, by
+Lemma~\ref{lem:harm} and the composition rule (a concave non-decreasing function of concave
+functions is concave), and strictly increasing, because every $g_s$ is strictly increasing; hence
+its one-sided slopes are positive everywhere. The right-hand side of the Euler condition is
+$\beta/h(k)$.
+
+The constraint binds exactly when $1/m\ge\beta/h(0)$, that is, when $m\le M(0)$, where
+$M(k):=k+h(k)/\beta$ for $k\ge0$. For $m\ge M(0)$ the solution solves $m=M(k)$. $M$ is concave
+with slope above $1$, so its inverse on $[M(0),\infty)$ is convex and increasing with slope in
+$(0,1)$. Hence $k_t(m)=0$ for $m\le M(0)$ and $k_t(m)=M^{-1}(m)$ for $m\ge M(0)$: the two pieces
+meet at $0$ and the slope does not fall at the junction, so $k_t$ is convex and non-decreasing
+with slope in $[0,1)$, and $c_t=m-k_t$ is concave and strictly increasing; it is positive because
+$M(k)>k$. The aggregate state enters only through prices and probabilities, so this holds in every
+aggregate state.
+\end{proof}
+
+For $T=1$, $g_s(k)=k+a_s$ and $h$ is the weighted harmonic mean of the numbers $k+a_s$; this is
+the saving rule of Section~\ref{sec:two}, and $h$ is strictly concave unless all $a_s$ are equal.
+The result is known: without the borrowing limit it is a case of Theorem~1 of \cite{CK}, and with a borrowing limit, a riskless return and earnings that are independent over time it is a case of Lemma~1 of \cite{Huggett} (Section~\ref{sec:lit}). The proof above follows the route of the proof of that lemma, with a return that depends on the state.
+
+\begin{corollary}[partial equilibrium, any horizon]\label{cor:pe}
+Fix the contingent path $X$ of future aggregate capital. Aggregate saving at $t=0$ is the integral
+over agents of a convex function of cash at $t=0$. Aggregate saving at a later date, after a given
+history of aggregate shocks, is also the integral of a convex function of cash at $t=0$. Hence a
+mean-preserving spread of the distribution of cash at $t=0$ weakly raises every component of the
+aggregate saving map $S(X)$, for every $X$. Among distributions with the same mean capital within
+each employment type, the one with no dispersion within types gives the least $S(X)$, component by
+component.
+\end{corollary}
+
+\begin{proof}
+The first statement is Theorem~\ref{thm:convex} at $t=0$. For a later date, cash is
+$m_t=R_tk_{t-1}(m_{t-1})+y_t$; by induction over dates $m_t$ is convex and non-decreasing in
+$m_0$ for each employment history, because a convex non-decreasing function of a convex function
+is convex; so $k_t(m_t)$ is convex in $m_0$, and the probabilities of the histories do not depend
+on $m_0$. The comparison is Jensen's inequality. For the last statement, prices at $t=0$ depend
+only on $K$ and $z_0$, and cash at $t=0$ is affine in capital with a slope common to all agents;
+so a spread of capital within each employment type that keeps the type means is a mean-preserving
+spread of cash.
+\end{proof}
+
+In their two-period model with borrowing ruled out, Krusell and Smith \cite{KS06} find numerically that a much more dispersed initial distribution of wealth goes with more aggregate capital. The next corollary proves that direction, as a weak inequality, for our two-period economy and for every mean-preserving spread of cash.
+
+\begin{corollary}[general equilibrium, two periods]\label{cor:two}
+In the two-period economy of Section~\ref{sec:model} with $\nu>0$ and $\tau_z<1$, let two initial distributions $\mu_1$ and $\mu_2$ with finitely many atoms have the same $z_0$ and the same aggregate capital, and let the cash distribution of $\mu_2$ be a mean-preserving spread of that of $\mu_1$. Then $K'(\mu_2)\ge K'(\mu_1)$ for their equilibrium values. In particular, among distributions with finitely many atoms, the same $z_0$ and given mean capital within each employment type, the one with no dispersion within types has the smallest
+equilibrium $K'$.
+\end{corollary}
+
+\begin{proof}
+Employment at $t=1$ does not depend on $e_0$, so the saving rule $k'(m;K')$ is the same function
+for every agent. By Corollary~\ref{cor:pe}, $F_2(K')\ge F_1(K')$ for every $K'$, where $F_j$ is the function $F$ of the proof of Proposition~\ref{prop:unique} for $\mu_j$. Both are strictly decreasing and $F_1(K'(\mu_1))=0$, so $F_2(K'(\mu_1))\ge0$ and the root $K'(\mu_2)$ of $F_2$ is at least $K'(\mu_1)$.
+\end{proof}
+
+Theorem~\ref{thm:two} gives the sizes for two instances, $A$ against $B$ and $A$ against $C$, and
+shows that the inequality is strict there.
+
+\begin{remark}[persistent employment]\label{rem:persist}
+If employment is persistent, the saving rule at every date depends on the agent's current
+employment state. The induction goes through state by state, so each state has its own convex
+saving rule. Supply at a later date is then convex in cash at $t=0$ for each employment history,
+and the probabilities of the histories depend on the type at $t=0$ but not on cash.
+Corollary~\ref{cor:pe} therefore covers spreads within each employment type at $t=0$, which is the
+form of $B$ and $C$.
+\end{remark}
+
+\paragraph{What is not proved: general equilibrium with three or more periods.} In two periods a
+pointwise upward shift of aggregate saving raises the unique root of a strictly decreasing
+function. In three periods $S$ maps $(K_1,K_2(g),K_2(b))$ into itself, and
+$S^B(X)\ge S^A(X)$ holds for every $X$ by Corollary~\ref{cor:pe}. Turning that into ``every
+equilibrium under $B$ exceeds every equilibrium under $A$'' needs a comparison result for fixed
+points, and the signs do not provide one:
+\begin{itemize}
+\item $S_1$ is non-increasing in every component of $X$. In $K_2(z)$: consumption at $t=1$ is
+non-decreasing in $K_2$, so saving at $t=0$ falls. In $K_1$: the return falls and labour income
+rises; since $c_1$ is concave with $c_1(0^+)\ge0$ we have $c_1(m)\ge m\,c_1'(m)$, so
+$R/c_1(Rk+y)$ is non-decreasing in $R$, and saving at $t=0$ again falls.
+\item $S_2(z)$ is non-increasing in $K_2(g)$ and $K_2(b)$.
+\item The sign of the dependence of $S_2(z)$ on $K_1$ is not determined: a higher $K_1$ lowers
+saving at $t=0$ and the return, and raises wages.
+\end{itemize}
+So no relabelling of signs makes $S$ isotone (the own effects are negative). Whether $S$ is antitone is not settled, and we know of no comparison result for fixed points that these signs would give. For $A$, $B$ and $C$ the
+comparison is certified numerically in the next section; that is a computation for three
+distributions, not an instance of a theorem. A general statement would need uniqueness or a global
+property of the Jacobian, and neither is proved.
+
+\paragraph{A check of Theorem~\ref{thm:convex} by computation.} In the reading of this section a
+search for a violation was run in exact arithmetic: the saving rule at $t=0$ of the three-period
+economy ($T=2$, the first case beyond the two-period proof) was enclosed at $480$ cash values from
+$0.25$ to $120$, at fixed prices near the equilibrium of $A$. Saving is certified to be zero up to
+cash $1.5$ and positive from $1.75$; no second difference can be certified negative; at every grid point whose left neighbour already has positive saving, the second difference has a certified positive lower bound; and the slopes over grid
+steps lie in $[0,\,0.6633]$.
+
+\section{Three periods}\label{sec:three}
+
+Given $X=(K_1,K_2(g),K_2(b))$, the problem at $t=1$ after $z_1=z$ is the two-period problem with
+$K'$ replaced by $K_2(z)$. Write $k_2(m;K_2)$ for its saving rule and $c_1=m-k_2$; write $k_{1,i}(X)$
+for the saving at $t=0$ of the agents of atom $i$, with weight $w_i$. Then
+\[
+S_1(X)=\sum_iw_i\,k_{1,i}(X),\qquad
+S_2(z)(X)=\sum_iw_i\sum_eP(e\mid z)\;k_2\bigl(\Rt_z(K_1)\,k_{1,i}(X)+y_1(z,e,K_1);\,K_2(z)\bigr).
+\]
+
+\paragraph{Facts used.}
+\begin{enumerate}
+\item $k_2$ is continuous, non-decreasing in cash with slope in $[0,1)$, and non-increasing in
+$K_2$ (Proposition~\ref{prop:unique}, steps (2)--(3), and Theorem~\ref{thm:convex}). Hence $c_1$
+is increasing in cash and non-decreasing in $K_2$.
+\item $m/(1+\beta)<c_1\le m$, whatever $K_2$. Indeed, with every $a_s>0$ the residual at $t=1$
+exceeds $1/(m-k)-\beta/k$, which vanishes at $k=\beta m/(1+\beta)$; so $k_2<\beta m/(1+\beta)$.
+\item The problem at $t=0$ is strictly concave, and the derivative of the continuation value is
+$\E[\Rt_1/c_1]$, also at the kink where $k_2$ becomes zero. So
+$G_0(k)=1/(m_0-k)-\beta\,\E\bigl[\Rt_1/c_1(\Rt_1k+y_1)\bigr]$ is strictly increasing in $k$, and
+$k_1=0$ if $G_0(0)\ge0$ and is otherwise the root of $G_0$.
+\item \emph{A box that contains every equilibrium.} (a) $K_1<U_1$, mean cash at $t=0$, because
+$k_{1,i}<m_{0,i}$. (b) By fact~2, $G_0(k)\le\widehat G(k;K_1):=1/(m_0-k)-\beta\sum_sp_s/(k+y_{1,s}/\Rt_{1,s})$,
+and $\widehat G$ is increasing in $K_1$; so $\widehat G(L_i;U_1)<0$, certified, gives
+$k_{1,i}>L_i$ for every $K_1\le U_1$, and $K_1>L_1=\sum_iw_iL_i$. (c) At an equilibrium aggregate
+cash at $t=1$ is $(1-\delta)K_1+Y_z(K_1)$, where $Y_z$ is output (this uses that aggregate labour
+income is $WL$); it is increasing in $K_1$, and $k_2<m_1$; so $K_2(z)<U_2(z)=(1-\delta)U_1+Y_z(U_1)$.
+(d) A lower bound on $K_2(z)$ is aggregate $k_2$ evaluated at $k_{1,i}=L_i$, $K_1\in[L_1,U_1]$ and
+$K_2=U_2(z)$, by the monotonicity in fact~1.
+\item \emph{Enclosure of $S$ over a box.} $k_{1,i}$ is bracketed by two one-sided bisections on
+$G_0$ with certified signs valid for every $X$ in the box; inside $G_0$, $c_1$ is enclosed using
+its monotonicity in cash and in $K_2$, intersected with fact~2. $k_2$ is enclosed by monotonicity:
+its lower end is $k_2$ at the lowest cash and the highest $K_2$, its upper end the reverse.
+\item \emph{The iteration} $B\leftarrow B\cap S(B)$, started from the box of fact~4. Every
+equilibrium $X$ in $B$ satisfies $X=S(X)\in S(B)$, so every equilibrium stays in the box. At the
+end $S(B)\subseteq B$ is checked; $S$ is continuous on a box with positive capital and the box is
+compact and convex, so Brouwer's theorem gives an equilibrium in $B$.
+\end{enumerate}
+
+\begin{theorem}[computer-assisted; three periods]\label{thm:three}
+In the three-period economy with the parameters of Section~\ref{sec:model}, for each of the
+distributions $A$, $B$, $C$, every equilibrium lies in the box of Table~\ref{tab:three}, and an
+equilibrium exists in that box. Consequently, for every equilibrium under $A$, every equilibrium
+under $B$ and every equilibrium under $C$:
+\begin{align*}
+K_1:&& B-A&\ge 0.038319\ \ (0.140\%\text{ of }K_1), & C-A&\ge 0.0012326\ \ (0.0045\%),\\
+K_2(g):&& B-A&\ge 0.037139, & C-A&\ge 0.0016039,\\
+K_2(b):&& B-A&\ge 0.049486, & C-A&\ge 0.0024251.
+\end{align*}
+\end{theorem}
+
+\begin{table}[!htb]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+ & $K_1$ & $K_2(g)$ & $K_2(b)$\\
+\midrule
+$A$ & $[27.238508926946,\,27.238508926954]$ & $[14.102001967461,\,14.102001967474]$ & $[14.039179832642,\,14.039179832654]$\\
+$B$ & $[27.276828252756,\,27.276828252761]$ & $[14.139141379430,\,14.139141379438]$ & $[14.088666038829,\,14.088666038837]$\\
+$C$ & $[27.239741590406,\,27.239741590414]$ & $[14.103605910733,\,14.103605910745]$ & $[14.041605005742,\,14.041605005754]$\\
+\bottomrule
+\end{tabular}
+\caption{Three periods, $\nu=0.15$: boxes that contain every equilibrium. Each end is the
+certificate's twelve-decimal value moved one unit of the last decimal outward.}\label{tab:three}
+\end{table}
+
+``Every equilibrium'' means every fixed point of $S$ with positive capital at both dates, with
+$K_2$ depending on the aggregate shock at $t=1$ only. The lower bounds on the gaps are the exact
+rationals of the certificate, rounded down. The certificate takes about $18$ minutes; for $A$ the
+a-priori box has widths of about $23$, $36$ and $36$, and the iteration shrinks it by a factor of
+about $18$ per step.
+
+\paragraph{Reproduction.} A separately written program in exact integer arithmetic (no interval
+library; the powers $x^{9/25}$ enclosed by an exact integer $25$th root), which encloses saving at
+$t=0$ over a box by evaluating at two corners, using that $k_{1,i}$ is non-increasing in every
+component of $X$, reproduces all nine boxes and all six gaps. Its boxes, of width below
+$10^{-16}$, lie inside those of Table~\ref{tab:three}, and the certificate's six rational lower
+bounds lie below its own lower bounds by $5\cdot10^{-12}$ to $1.1\cdot10^{-11}$.
+
+\paragraph{Reading.} With one more period the distributions with dispersion still give more
+capital, now at both later dates. The relative gaps in $K_1$ are close to the two-period ones:
+$0.140\%$ against $0.158\%$ for $B$, and $0.0045\%$ against $0.0048\%$ for $C$. For $B$ and for
+$C$ the gap in $K_2$ after a bad shock is larger than after a good one; this ordering is certified
+in the reproduction. In $B$ the unemployed with zero capital save nothing at $t=0$.
+
+\section{The benefit rate}\label{sec:nu}
+
+The three-period certificate was run again with the benefit rate $\nu$ changed to $1/100$ and to
+$13/20$, together with the tax that finances it; nothing else changes. The two values are a low and a high rate of our choosing; no other rate was run in three periods. In all six further
+economies every equilibrium lies in a box about $10^{-11}$ wide (for $B$ at $\nu=0.01$, about
+$8\cdot10^{-11}$) which $S$ maps into itself. Table~\ref{tab:nu} gives the certified lower bounds
+on the gaps, every equilibrium against every equilibrium.
+
+\begin{table}[!htb]
+\centering\footnotesize
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+$\nu$ & $K_1$: $B-A$ & $K_1$: $C-A$ & $K_2(g)$: $B-A$ & $K_2(g)$: $C-A$ & $K_2(b)$: $B-A$ & $K_2(b)$: $C-A$\\
+\midrule
+$0.01$ & $0.06069$ ($0.222\%$) & $0.001720$ & $0.05767$ & $0.002247$ & $0.07577$ & $0.003433$\\
+$0.15$ & $0.03831$ ($0.140\%$) & $0.001232$ & $0.03713$ & $0.001603$ & $0.04948$ & $0.002425$\\
+$0.65$ & $0.004773$ ($0.017\%$) & $0.0002173$ & $0.004081$ & $0.0002774$ & $0.005092$ & $0.0003763$\\
+\bottomrule
+\end{tabular}
+\caption{Three periods: certified lower bounds on the gaps at three benefit rates, rounded down to
+four significant digits from the exact rationals of the certificates. Percentages are of
+$K_1$.}\label{tab:nu}
+\end{table}
+
+The gaps are positive at all three values, and every gap is smaller at $0.15$ than at $0.01$ and
+smaller at $0.65$ than at $0.15$; the certified intervals for the gaps are disjoint and ordered.
+Nothing is claimed between these three values. From $\nu=0.01$ to $0.65$ the gap in $K_1$ falls by
+a factor of about $13$ for $B$ and about $8$ for $C$. At every one of the three rates, and for $B$
+and for $C$, the gap after a bad shock is larger than after a good one. A natural reading is that a higher benefit means less income risk and so a less curved saving rule. This reading is consistent with Section~\ref{sec:convex} but is not proved, and three rates are not a proof of monotonicity in $\nu$.
+
+\section{Relation to the literature}\label{sec:lit}
+
+\emph{Krusell and Smith} \cite{KS}. Their finding is that the dependence of next-period capital on
+the distribution beyond the mean is small. At the benefit rate $0.15$ the certified gaps are about $0.005\%$ (for $C$) and $0.15\%$ (for $B$) of next-period capital in both economies, and at the last date of the three-period economy about $0.011\%$ to $0.017\%$ (for $C$) and $0.26\%$ to $0.35\%$ (for $B$). These are small numbers and do not qualify their finding; as said in Section~\ref{sec:limits}, the sizes are not comparable with forecast errors in the infinite-horizon model. The two-period comparison shows the
+direction of the error of a forecast based on the mean of each employment type and calibrated to
+the distribution without dispersion: it is too low, or exact, for every distribution with the same
+type means.
+
+\emph{Krusell and Smith} \cite{KS06}, Section~4.1, study a two-period version of their economy, with constant relative risk aversion, no aggregate shock in the second period, lognormal wage shocks and a lognormal initial distribution of wealth; one policy example there, without initial wealth inequality, has a shock with two values, as for employment and unemployment. They state that its equilibrium is unique; the version we read prints no proof. Their first table shows aggregate capital unchanged to four significant digits across degrees of wealth dispersion, and the text says that small differences appear with more digits. Their second table, with borrowing ruled out and a much larger change in dispersion, shows aggregate capital higher by about three per cent. They stress that approximate aggregation is a quantitative finding and not an exact result. Their appendix proves that, without a borrowing limit, the marginal propensity to save rises with wealth in the two-period model, and refers to \cite{CK} for long horizons. The two-period laboratory, the uniqueness statement, the dependence on dispersion, its direction and the convexity of the two-period saving rule are therefore theirs. Our economies differ in having an aggregate shock and unemployment risk in the last period, log utility and a zero borrowing limit throughout; our numbers are certified enclosures, for distributions with equal means within employment types; uniqueness is proved here for our specification; and we add a third period. We read a working-paper version of March 2006: Section~4.1 and the appendix in full, the rest not line by line. The published chapter was not opened.
+
+\emph{Cao} \cite{Cao} studies the existence of equilibrium in the infinite-horizon model and leaves open, in the conclusion, the existence of a recursive equilibrium on the minimal state. Theorem~1 of that paper states that a sequential competitive equilibrium exists in every finite-horizon economy of its class; so existence for a finite horizon is not new, and we did not check whether our two economies satisfy its assumptions. We read the working-paper version of December 2019: its conclusion and its Online Appendix~J in full, the statement of Theorem~1 without its proof, and the rest by keyword search only. In Appendix~J.2.1 (two agents with different income,
+log utility, an infinite horizon) Figure~1 there shows next-period capital as a function of current
+capital for two values of the wealth share of one agent, and the paper concludes that approximate aggregation seems to hold along simulated paths but does not hold globally. That figure makes the same qualitative
+point as our examples, for two agents and an infinite horizon, from a numerical solution without
+error bounds. We found there no certified example, no comparison of distributions by a convexity
+argument, and no uniqueness result for a finite horizon with a continuum of agents; one part of the online appendix on finite-agent, finite-horizon economies was searched by keyword and not
+read, so a related statement there may have been missed. Our results are for finite horizons and
+do not touch that open question.
+
+\emph{Concavity of the consumption function.} Theorem~\ref{thm:convex} is a known result. Carroll and Kimball \cite{CK}, Theorem~1, prove that the consumption function is concave in a finite-horizon problem with utility of the HARA class, which includes log utility, with uncertain labour income and with a gross return that may be random. Their problem has no borrowing limit. With borrowing limits, Huggett \cite{Huggett}, Lemma~1, proves that the saving rule is increasing and convex in cash on hand, for constant relative risk aversion, a finite horizon, earnings that are independent over time and a riskless return; the proof is credited there to a manuscript of Carroll and Kimball of 2001, which we did not open. Carroll, Holm and Kimball \cite{CHK}, Corollary~2, state that the consumption function is concave in the presence of all future risks and liquidity constraints, again with a riskless return. So Theorem~\ref{thm:convex} with a return that does not depend on the state is a special case of the result of \cite{CHK}, and of the lemma of \cite{Huggett} when earnings are also independent over time; without the borrowing limit it is a special case of the theorem of \cite{CK}. Our economies need both features at once: a borrowing limit, and a return that depends on next period's aggregate state. We did not find that combination stated in these three papers, and we did not look elsewhere. The proof printed in Section~\ref{sec:convex} is the argument of the proof of that lemma in \cite{Huggett}, for log utility, with the return carried inside the functions $g_s$; Lemma~\ref{lem:harm} is the logarithmic case of the inequality of Minkowski used there. Corollary~\ref{cor:pe} is close to Theorem~1 of \cite{Huggett}: with an increasing and convex saving rule, an initial distribution of cash on hand that is larger in the increasing convex order gives more expected wealth at every later date, and a mean-preserving spread is larger in that order. Huggett's own question is the effect of riskier earnings, with a riskless return; ours is the same argument with returns that depend on the aggregate history. All three papers study one person's problem at given prices; the general-equilibrium comparison of Corollary~\ref{cor:two} is not in them. We read \cite{Huggett} in full in a working-paper version; of \cite{CK} the statements and the proof of the main theorem, not the proofs of the lemmas; of \cite{CHK}, in a working-paper version, the set-up and the statements, not the proofs.
+
+\emph{Pr\"ohl} \cite{Proehl} studies existence and uniqueness of recursive equilibria in
+infinite-horizon models of this class by monotone-operator methods, in a working paper of 2018
+revised in 2025. We use from it only the way the labour-income specification is written. No
+statement of this note depends on its theorems, and nothing here bears on them.
+
+\section{Limits}\label{sec:limits}
+
+\paragraph{Not shown.}
+\begin{itemize}
+\item \emph{Anything about the infinite horizon}: existence or uniqueness of a recursive
+equilibrium, the size of forecast errors, approximate aggregation. With two periods agents save
+about half of their cash, and the sizes found here are not comparable with those of the
+infinite-horizon model.
+\item \emph{Generality in the parameters.} The certified numbers are for one set of parameters,
+chosen by us, with no persistence of employment after $t=0$, and for three distributions with
+aggregate capital $40$ in the good state.
+\item \emph{Uniqueness in three periods.} It is not proved and not claimed. The comparison of
+Theorem~\ref{thm:three} holds for every pair of equilibria.
+\item \emph{A general-equilibrium comparison for three or more periods.} Corollary~\ref{cor:pe}
+is for fixed future prices. The three-period comparison is a computation for $A$, $B$ and $C$.
+\item \emph{Strictness in Corollary~\ref{cor:two}.} Only the weak inequality is stated. It is
+strict in the two certified instances.
+\item \emph{Monotonicity in the benefit rate.} Three values were certified; nothing is claimed
+between them or beyond them.
+\item \emph{A quantitative bound} on the gap in terms of the curvature of the saving rule and the
+dispersion of cash was not attempted.
+\item \emph{Other utility functions.} Everything here is for log utility. For constant relative risk aversion the convexity of saving under borrowing limits is in \cite{Huggett}. It is not a general property of utility with a positive third derivative: \cite{Huggett} gives an example, with period utility functions that differ across dates, in which the saving rule is not convex.
+\item \emph{Novelty of the ideas.} None is claimed (Section~\ref{sec:lit}). The two-period laboratory, the statement of uniqueness, the dependence on dispersion, its direction and the convexity of the two-period saving rule are in \cite{KS06}. The convexity of saving for a finite horizon is in \cite{CK}, \cite{Huggett} and \cite{CHK}, apart from the combination of a borrowing limit with a return that depends on the aggregate state, and the partial-equilibrium comparison of distributions is close to Theorem~1 of \cite{Huggett}. We did not search for a published statement that has both a borrowing limit and a random return; one may exist. No systematic literature search was made for finite-horizon versions of the model, and the works that cite \cite{KS06} were not gone through. Two pointers that we know of and did not follow: Cao \cite{Cao}, at the start of Section~3 of that paper, mentions an applied literature that uses two- or three-period incomplete-markets models with a continuum of agents; and Chipeniuk, Katz and Walker \cite{CKW} study approximate aggregation in a growth model of this class, in a preprint that we read only in part.
+\end{itemize}
+
+\paragraph{Not checked.}
+\begin{itemize}
+\item The certificates rely on the interval routines of the library mpmath (exponential and
+logarithm with outward rounding). These were not checked. The reproductions do not use that
+library and agree with the certificates.
+\item The programs of the reproductions have not themselves been read a second time.
+\item Each result had one second reading, made with the same AI system as the original work (see
+the last section); the two may share blind spots. Nobody other than the author has read the note.
+\item The second reading of the two-period example covered the example and the uniqueness argument, not the comparison of Corollary~\ref{cor:two}. That corollary is derived here from Corollary~\ref{cor:pe} and the monotonicity of $F$, and the derivation was checked as a proof when this text was read.
+\item Theorem~\ref{thm:convex} was checked for horizons beyond three periods by reading only; the
+computational search of Section~\ref{sec:convex} covers $T=2$.
+\item The sign of the dependence of $S_2$ on $K_1$ was not determined.
+\item A sweep of the two-period example over eight benefit rates was also computed. It has not had
+a second reading and is not reported here; its program and output are in the repository, marked as
+such.
+\item The exact law of large numbers for a continuum of agents is assumed.
+\item Of the works cited, \cite{KS} and \cite{dHJJ} were not opened. What is said about \cite{KS} rests on memory and on the descriptions in \cite{KS06}, \cite{Cao} and \cite{Proehl}, and what is said about \cite{dHJJ} on the description in \cite{Proehl}. \cite{KS06}, \cite{Cao}, \cite{Huggett} and \cite{CHK} were read in working-paper versions, in the parts named in Section~\ref{sec:lit}; the published versions were not opened, and the numbers of their statements may differ. \cite{CK} was read in an author's copy of the published article. The manuscript of Carroll and Kimball of 2001, to which \cite{Huggett} credits the proof of convexity under borrowing limits, was not opened. \cite{CKW} was read in part.
+\end{itemize}
+
+\section{How to verify}\label{sec:verify}
+
+The accompanying repository contains the programs and their saved outputs. The certificates need
+Python~3.8 or later and mpmath (tested with Python~3.11.0 and mpmath~1.3.0); the reproductions
+need the standard library only. Run each command in the folder of the programs.
+
+\begin{center}\small
+\begin{tabular}{p{0.33\textwidth}p{0.60\textwidth}}
+\toprule
+Command (time) & What it prints\\
+\midrule
+\texttt{python ks2\_certify.py} (about 2 minutes) & Theorem~\ref{thm:two}: the three brackets
+for $K'$, the two gap bounds as exact rationals, and the constraint status of each group of
+agents. Saved as \texttt{ks2\_certify\_output.txt}. The model is in \texttt{ks2\_model.py}.\\
+\texttt{python ks3\_certify.py} (about 18 minutes) & Theorem~\ref{thm:three}: for each of $A$,
+$B$, $C$ the box containing every equilibrium, the line stating that $S$ maps the box into itself,
+and the six gap bounds as exact rationals. Saved as \texttt{ks3\_certify\_output.txt}. The model
+and the certificate routines are in \texttt{ks3.py}.\\
+\texttt{python ks3\_nu.py 1/100} and \texttt{python ks3\_nu.py 13/20} (about 23 minutes each) &
+The rows $0.01$ and $0.65$ of Table~\ref{tab:nu}, in the same form. Saved as
+\texttt{ks3\_nu\_1\_output.txt} and \texttt{ks3\_nu\_65\_output.txt}.\\
+\texttt{python ks2\_second\_reading.py} (about 1 minute) & Reproduction for Theorem~\ref{thm:two}: the aggregates of $A$, $B$, $C$ checked exactly, the three brackets re-certified at their exact end points, the two gap bounds, and the constraint status.\\
+\texttt{python ks3\_second\_reading.py 15/100}, and with \texttt{1/100} and \texttt{13/20} (about 2 minutes each) & Reproduction for Theorem~\ref{thm:three} and Table~\ref{tab:nu}: the boxes and the six gaps in exact integer arithmetic.\\
+\texttt{python convexity\_check.py} (about 4 minutes) & The search of Section~\ref{sec:convex}; it uses \texttt{ks3\_second\_reading.py}.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Three points for a reader of the outputs. (i) The output of \texttt{ks3\_certify.py} also contains
+lines marked as floating-point exploration (an approximate equilibrium and a Jacobian); they
+decide nothing and no statement of this note uses them. (ii) The decimal values that the programs
+print next to the exact rationals are rounded to nearest and are not bounds; the rationals are the
+reference. In this note every lower bound is rounded down and every interval end outward.
+(iii) The boxes in the outputs are printed to twelve decimals, rounded to nearest;
+Table~\ref{tab:three} and Theorem~\ref{thm:two} move each end one unit outward.
+
+\section{How this work was carried out}
+
+This work was carried out by the author with extensive use of the AI system Claude (Anthropic) and his own tool, Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step guidance. The author chose the problem, directed the
+work at each stage, decided which results to pursue, set the standards of verification, and
+required independent re-derivations, exact computations and adversarial readings before a claim
+was kept. Under that direction the AI system was used to derive and check proofs, to write the
+programs, to run the computations and to draft the text. The statements obtained by computation were reproduced by separately written programs, and the proofs were checked step by step in separate AI-assisted readings; these checks relied on the same AI system and may therefore share blind spots. The author is responsible for the content and for any errors.
+The results have not yet been peer reviewed.
+
+
+\begin{thebibliography}{9}
+
+\bibitem{Cao} D.~Cao, Recursive equilibrium in Krusell and Smith (1998), \emph{Journal of
+Economic Theory} 186 (2020), 104978. Read in the working-paper version of December 2019.
+
+\bibitem{CK} C.~D.~Carroll and M.~S.~Kimball, On the concavity of the consumption function,
+\emph{Econometrica} 64(4) (1996), 981--992.
+
+\bibitem{CHK} C.~D.~Carroll, M.~B.~Holm and M.~S.~Kimball, Liquidity constraints and precautionary saving, \emph{Journal of Economic Theory} 195 (2021), 105276. Read in a working-paper version of 15 October 2020.
+
+\bibitem{CKW} K.~Chipeniuk, N.~H.~Katz and T.~Walker, Approximate aggregation in the neoclassical growth model with ideosyncratic shocks, preprint, arXiv:1404.4665 (2014).
+
+\bibitem{dHJJ} W.~J.~den Haan, K.~L.~Judd and M.~Juillard, Computational suite of models with
+heterogeneous agents: incomplete markets and aggregate uncertainty, \emph{Journal of Economic
+Dynamics and Control} 34(1) (2010), 1--3.
+
+\bibitem{Huggett} M.~Huggett, Precautionary wealth accumulation, \emph{Review of Economic Studies} 71(3) (2004), 769--781. Read in a working-paper version of 17 September 2003.
+
+\bibitem{KS} P.~Krusell and A.~A.~Smith, Jr., Income and wealth heterogeneity in the
+macroeconomy, \emph{Journal of Political Economy} 106(5) (1998), 867--896.
+
+\bibitem{KS06} P.~Krusell and A.~A.~Smith, Jr., Quantitative macroeconomic models with heterogeneous agents, in R.~Blundell, W.~K.~Newey and T.~Persson (eds.), \emph{Advances in Economics and Econometrics: Theory and Applications, Ninth World Congress}, vol.~1, Cambridge University Press, 2006, pp.~298--340. Read in a working-paper version of March 2006.
+
+\bibitem{Proehl} E.~Pr\"ohl, Existence and uniqueness of recursive equilibria with aggregate and
+idiosyncratic risk, working paper, 20 September 2018; revised version of 20 August 2025
+(SSRN 3250651).
+
+\end{thebibliography}
+\end{document}

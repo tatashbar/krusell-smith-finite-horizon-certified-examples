@@ -1,0 +1,29 @@
+1. Aggregates (exact)
+   total mass 1, aggregate capital 40, shares 96/4, mean capital 40 in each employment type, equal aggregate cash: OK
+2. The audit's brackets, re-certified with this program's arithmetic
+   A: F(20.414651061692) >= 3.397e-12 > 0 and F(20.414651061701) <= -5.866e-12 < 0   (enclosure widths 1.0e-30, 2.0e-30)
+   B: F(20.446939677695) >= 4.203e-13 > 0 and F(20.446939677704) <= -8.831e-12 < 0   (enclosure widths 2.0e-30, 1.0e-30)
+   C: F(20.415639912908) >= 2.700e-12 > 0 and F(20.415639912917) <= -6.563e-12 < 0   (enclosure widths 2.0e-30, 2.0e-30)
+   K'(B) - K'(A) > 17750854365/549755813888 = 0.03228861599382071
+   K'(C) - K'(A) > 135906675/137438953472 = 0.0009888512067846023
+   both equal the audit's rationals exactly
+3. My own brackets (own end points: 10^-15 grid) and gaps
+   A: K' in (20.414651061695319, 20.414651061695320)
+   B: K' in (20.446939677695312, 20.446939677695313)
+   C: K' in (20.415639912910514, 20.415639912910515)
+   K'(B) - K'(A) in (0.032288615999992, 0.032288615999994); relative to K'(A): 0.15816%
+   K'(C) - K'(A) in (0.000988851215194, 0.000988851215196); relative to K'(A): 0.00484%
+4. Who is at the borrowing limit at the equilibrium (signs of the Euler residual at k' = 0, bracket ends)
+   A e0=1 k= 40.0000 cash= 43.06295  k' in [20.459926487480, 20.459926487480]  saves > 0
+   A e0=0 k= 40.0000 cash= 40.78737  k' in [19.328040842852, 19.328040842852]  saves > 0
+   B e0=1 k=  0.0000 cash=  2.63306  k' in [0.429753705818, 0.429753705818]  saves > 0
+   B e0=1 k= 57.1429 cash= 60.39005  k' in [29.078380127477, 29.078380127477]  saves > 0
+   B e0=0 k=  0.0000 cash=  0.35747  k' in [0.000000000000, 0.000000000000]  at the limit (k' = 0)
+   B e0=0 k= 57.1429 cash= 58.11446  k' in [27.946398741252, 27.946398741252]  saves > 0
+   C e0=1 k= 20.0000 cash= 22.84800  k' in [10.406290852039, 10.406290852039]  saves > 0
+   C e0=1 k= 60.0000 cash= 63.27790  k' in [30.515521730917, 30.515521730917]  saves > 0
+   C e0=0 k= 20.0000 cash= 20.57242  k' in [9.274962015504, 9.274962015504]  saves > 0
+   C e0=0 k= 60.0000 cash= 61.00231  k' in [29.383531639081, 29.383531639081]  saves > 0
+5. Uniqueness, sanity check on a grid only (the proof is analytical): lower bounds of F for case B decrease in K'
+   F(0.5) = 20.7111, F(20) = 0.4547, F(21) = -0.5624, F(80) = -60.1377; strictly decreasing on the grid
+ALL CHECKS PASSED

@@ -1,0 +1,17 @@
+Two-period KS economy, parameters: {'beta': '99/100', 'alpha': '9/25', 'delta': '1/40', 'A': {'g': '101/100', 'b': '99/100'}, 'u': {'g': '1/25', 'b': '1/10'}, 'pi': '10/9', 'nu': '3/20', 'z0': 'g', 'pgg': '7/8'}
+A: everyone holds K                K' in [20.414651061692, 20.414651061701]  width 9.1e-12  (21s)
+B: 30% hold 0, 70% hold K/0.7      K' in [20.446939677695, 20.446939677704]  width 9.1e-12  (35s)
+C: half 0.5K, half 1.5K            K' in [20.415639912908, 20.415639912917]  width 9.1e-12  (44s)
+CERTIFIED: K'(B: 30% hold 0, 70% hold K/0.7) - K'(A) >= 17750854365/549755813888 = 3.228862e-02
+CERTIFIED: K'(C: half 0.5K, half 1.5K) - K'(A) >= 135906675/137438953472 = 9.888512e-04
+Constraint status at the equilibrium (k' enclosure from the bracket ends; 'zero' = certified at the limit, 'pos' = certified positive saving):
+  A: e0=1 k=  40.0000  k' in [20.4599264724, 20.4599265125]  pos
+  A: e0=0 k=  40.0000  k' in [19.3280408293, 19.3280408672]  pos
+  B: e0=1 k=   0.0000  k' in [0.4297537035, 0.4297537060]  pos
+  B: e0=1 k=  57.1429  k' in [29.0783801248, 29.0783801810]  pos
+  B: e0=0 k=   0.0000  k' in [0.0000000000, 0.0000000000]  zero
+  B: e0=0 k=  57.1429  k' in [27.9463987411, 27.9463987952]  pos
+  C: e0=1 k=  20.0000  k' in [10.4062908365, 10.4062908578]  pos
+  C: e0=1 k=  60.0000  k' in [30.5155217035, 30.5155217625]  pos
+  C: e0=0 k=  20.0000  k' in [9.2749619990, 9.2749620182]  pos
+  C: e0=0 k=  60.0000  k' in [29.3835316009, 29.3835316577]  pos
