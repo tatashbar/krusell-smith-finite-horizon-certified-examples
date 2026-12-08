@@ -35,12 +35,12 @@ There is a continuum of agents. Each holds some capital and is employed or unemp
 
 | Claim | Status |
 |---|---|
-| 1, 3, 4 | Proofs printed in the note. They were checked step by step in separate AI-assisted readings. Not machine-checked. |
+| 1, 3, 4 | Proofs printed in the note. Each was checked step by step a second time, with AI assistance. Not machine-checked. |
 | 2 | Interval arithmetic at 60 digits with exact rational end points (`ks2_certify.py`, library mpmath); no floating-point number decides anything. Reproduced by a separately written program in exact rational arithmetic that does not use that library (`ks2_second_reading.py`), which gives the two bounds as the same rationals. |
 | 5, 6 | Interval arithmetic with exact rational end points (`ks3_certify.py`, `ks3_nu.py`). Reproduced by a separately written program in exact integer arithmetic (`ks3_second_reading.py`), whose narrower boxes lie inside the certified ones. |
 | A check of claim 3 by computation | `convexity_check.py`: the saving rule at the first date of the three-period economy enclosed at 480 cash values; no violation of convexity or of the slope bounds. This is a check of one case, not a proof. |
 
-All programs, and the readings of the proofs, were made with the same AI system and may share blind spots. Nobody other than the author has read the note. **The note has not yet been peer reviewed.**
+All programs, and the checks of the proofs, were made with the same AI system and may share blind spots. Nobody other than the author has read the note. **The note has not yet been peer reviewed.**
 
 ## The folder `verification/`
 
@@ -54,14 +54,14 @@ Run each command in that folder. The certificates need Python 3.8 or later and m
 | `python ks2_second_reading.py` (about 1 minute) | Reproduction for claim 2: the aggregates of A, B, C checked exactly, the three brackets re-certified at their exact end points, the two gap bounds, the constraint status. | `ks2_second_reading_output.txt` |
 | `python ks3_second_reading.py 15/100`, and with `1/100` and `13/20` (about 2 minutes each) | Reproduction for claims 5 and 6: the boxes and the six gaps in exact integer arithmetic. | `ks3_second_reading_15_output.txt`, `ks3_second_reading_1_output.txt`, `ks3_second_reading_65_output.txt` |
 | `python convexity_check.py` (about 4 minutes) | The search described under "A check of claim 3"; it uses `ks3_second_reading.py`. | `convexity_check_output.txt` |
-| `python ks2_nu_sweep.py` (about 9 minutes) | **Not part of the note's claims.** A sweep of the two-period example over eight benefit rates. It has not had a second reading and is not reported in the note. | `ks2_nu_sweep_output.txt` |
+| `python ks2_nu_sweep.py` (about 9 minutes) | **Not part of the note's claims.** A sweep of the two-period example over eight benefit rates. It was not checked a second time and is not reported in the note. | `ks2_nu_sweep_output.txt` |
 
 Notes for a reader of the programs and outputs:
 
 - The output of `ks3_certify.py` also contains lines marked as floating-point exploration (an approximate equilibrium and a Jacobian). They decide nothing, and no statement of the note uses them.
 - The decimal values that the programs print next to the exact rationals are rounded to nearest and are not bounds; the rationals are the reference. In the note every lower bound is rounded down and every interval end outward. The boxes in the outputs are printed to twelve decimals, rounded to nearest; the note moves each end one unit outward.
 - The programs are the files as they were run, unchanged. Their comments refer in places to `notes.md` and `ideas.md`: these are the author's working notes, which are not included; the proofs they point to are printed in the note (Proposition 1 and Sections 4 and 5). In `ks2_second_reading.py`, "the audit's certifier" means `ks2_certify.py`. A comment in `ks2_model.py` and `ks2_certify.py` names the source from which the labour-income specification was taken; see Section 2 of the note.
-- The three reproduction programs were written separately from the certificates, as part of the readings of the results: `ks2_second_reading.py` for the two-period example; `ks3_second_reading.py` for the three-period example and the benefit rates; `convexity_check.py` for the search.
+- The three reproduction programs were written separately from the certificates, to check the results a second time: `ks2_second_reading.py` for the two-period example; `ks3_second_reading.py` for the three-period example and the benefit rates; `convexity_check.py` for the search.
 
 ## What is not established
 
@@ -71,12 +71,12 @@ Notes for a reader of the programs and outputs:
 - A general-equilibrium comparison for three or more periods. Claim 3 is for fixed future prices; the three-period comparison is a computation for A, B and C, not an instance of a theorem.
 - Strictness in claim 4: only the weak inequality is stated.
 - Monotonicity in the benefit rate: three values were certified, and nothing is claimed between or beyond them.
-- Novelty of the ideas: none is claimed. The two-period laboratory, the uniqueness statement, the dependence on dispersion, its direction and the convexity of the two-period saving rule are in Krusell and Smith (2006); convexity of saving for a finite horizon is in Carroll and Kimball (1996), Huggett (2004) and Carroll, Holm and Kimball (2021), apart from the combination of a borrowing limit with a return that depends on the aggregate state, and the partial-equilibrium comparison is close to Theorem 1 of Huggett (2004); existence of equilibrium for finite horizons is stated in Cao (2020). No systematic literature search was made for finite-horizon versions of the model.
-- Not checked: the interval routines of mpmath (the reproductions do not use that library and agree with the certificates); the reproduction programs themselves have not been read a second time; the exact law of large numbers for a continuum of agents is assumed; several cited works were read only in part or only in abstract, as the note's section "Limits" says.
+- Novelty of the ideas: none is claimed. The two-period laboratory, the uniqueness statement, the dependence on dispersion, its direction and the convexity of the two-period saving rule are in Krusell and Smith (2006); convexity of saving for a finite horizon is in Carroll and Kimball (1996), Huggett (2004) and Carroll, Holm and Kimball (2021), apart from the combination of a borrowing limit with a return that depends on the aggregate state, and the partial-equilibrium comparison is close to Theorem 1 of Huggett (2004); existence of equilibrium for finite horizons is stated in Cao (2020). The literature on finite-horizon versions of the model is not surveyed.
+- Not checked: the interval routines of mpmath (the reproductions do not use that library and agree with the certificates); the reproduction programs themselves have not been checked a second time; the exact law of large numbers for a continuum of agents is assumed; the proofs of several cited results were not checked, as the note's section "Limits" says.
 
 ## How this work was carried out
 
-This work was carried out by the author with extensive use of the AI system Claude (Anthropic) and his own tool, Economic Modeling Studio ("The Studio"), https://github.com/tatashbar/Economic-Modeling-Studio, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue, set the standards of verification, and required independent re-derivations, exact computations and adversarial readings before a claim was kept. Under that direction the AI system was used to derive and check proofs, to write the programs, to run the computations and to draft the text. The statements obtained by computation were reproduced by separately written programs, and the proofs were checked step by step in separate AI-assisted readings; these checks relied on the same AI system and may therefore share blind spots. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.
+The modeling work in this paper was carried out by the author with the use of the AI system Claude (Anthropic) and his own tool, Economic Modeling Studio ("The Studio"), https://github.com/tatashbar/Economic-Modeling-Studio, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the AI system was used to derive and check proofs, to write the programs, to run the computations and to draft the text. The statements obtained by computation were reproduced by separately written programs, and every proof was checked step by step a second time with AI assistance; these checks relied on the same AI system and may therefore share blind spots. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.
 
 The views expressed are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.
 
